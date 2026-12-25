@@ -1280,6 +1280,14 @@ def format_float_positional(x, precision=None, unique=True,
     --------
     format_float_scientific
 
+    Notes
+    -----
+    By default (``unique=True``), the result has only as many significant digits
+    as are needed to distinguish `x` from other values of the same type. For
+    large values, any remaining digits before the decimal point are zeros, so
+    the result can differ from the exact value of `x`, but converting it back to
+    the same type gives `x`.
+
     Examples
     --------
     >>> import numpy as np
@@ -1291,6 +1299,16 @@ def format_float_positional(x, precision=None, unique=True,
     '0.3'
     >>> np.format_float_positional(np.float16(0.3), unique=False, precision=10)
     '0.3000488281'
+
+    Large values can print with rounded digits unless ``unique=False``:
+
+    >>> x = np.float32(2**27)  # exactly 134217728
+    >>> np.format_float_positional(x)
+    '134217730.'
+    >>> np.float32('134217730.') == x
+    np.True_
+    >>> np.format_float_positional(x, unique=False, precision=0)
+    '134217728.'
     """
     precision = _none_or_positive_arg(precision, 'precision')
     pad_left = _none_or_positive_arg(pad_left, 'pad_left')
